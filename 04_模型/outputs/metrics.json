@@ -1,0 +1,220 @@
+{
+  "n_cases": 34,
+  "loo": {
+    "tag": "LOO-34",
+    "n": 34,
+    "mae_logR": 0.2635532304866561,
+    "rmse_logR": 0.3243211041734893,
+    "r2": -0.3815856830070474,
+    "spearman": -0.18197097020626432,
+    "class_accuracy": 0.4117647058823529,
+    "macro_f1": 0.2414141414141414,
+    "f1_each": [
+      0.0,
+      0.5909090909090908,
+      0.13333333333333333
+    ],
+    "confusion": [
+      [
+        0,
+        6,
+        1
+      ],
+      [
+        1,
+        13,
+        2
+      ],
+      [
+        1,
+        9,
+        1
+      ]
+    ],
+    "labels": [
+      "synergy",
+      "additive",
+      "masking"
+    ],
+    "y_true": [
+      "additive",
+      "masking",
+      "masking",
+      "additive",
+      "additive",
+      "synergy",
+      "masking",
+      "additive",
+      "additive",
+      "masking",
+      "synergy",
+      "additive",
+      "masking",
+      "synergy",
+      "additive",
+      "additive",
+      "additive",
+      "masking",
+      "masking",
+      "additive",
+      "additive",
+      "masking",
+      "additive",
+      "masking",
+      "synergy",
+      "synergy",
+      "masking",
+      "additive",
+      "additive",
+      "additive",
+      "synergy",
+      "synergy",
+      "additive",
+      "masking"
+    ],
+    "y_pred": [
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "masking",
+      "masking",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "masking",
+      "masking",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "additive",
+      "synergy",
+      "synergy"
+    ],
+    "pi90_coverage": 0.8823529411764706,
+    "resid_sd": 0.3291982637833153,
+    "lambda": 10.0
+  },
+  "loso": {
+    "tag": "LOSO-XI->TMP",
+    "n": 4,
+    "mae_logR": 0.4484553286070353,
+    "rmse_logR": 0.5241966841912413,
+    "r2": -1.2995577085124421,
+    "spearman": -0.7999999999999999,
+    "class_accuracy": 0.25,
+    "macro_f1": 0.13333333333333333,
+    "f1_each": [
+      0.0,
+      0.0,
+      0.4
+    ],
+    "confusion": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "synergy",
+      "additive",
+      "masking"
+    ],
+    "y_true": [
+      "synergy",
+      "synergy",
+      "additive",
+      "masking"
+    ],
+    "y_pred": [
+      "masking",
+      "masking",
+      "masking",
+      "masking"
+    ],
+    "pi90_coverage": 0.5
+  },
+  "baselines": {
+    "majority_class": "additive",
+    "majority_accuracy": 0.47058823529411764,
+    "majority_macro_f1": 0.2133333333333333,
+    "prior_accuracy": 0.47058823529411764,
+    "prior_macro_f1": 0.2133333333333333
+  },
+  "ridge_coef": {
+    "mu": [
+      4.333333333333333,
+      0.0,
+      1.0,
+      4.058010439174677,
+      0.0,
+      4.058010439174677,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "sd": [
+      2.054804667656325,
+      1.0,
+      1.0,
+      0.9515272102682706,
+      1.0,
+      0.9515272102682706,
+      0.4000000000000001,
+      0.4,
+      0.4,
+      0.4000000000000001,
+      0.40000000000000013
+    ],
+    "w": [
+      -0.03117104796516504,
+      0.0,
+      0.0,
+      -0.03194299932902518,
+      0.0,
+      -0.03194299932902518,
+      0.015038281413291022,
+      0.01057124609367707,
+      -0.031744559423879014,
+      0.03516837556098155,
+      -0.029033343644070665
+    ],
+    "ym": -0.0641880946176182
+  },
+  "notes": [
+    "R = 实验阈值 / 理论阈值；R<0.5 协同，0.5-1 加成，>1 掩蔽。",
+    "习酒 30 组标签以原文表4为准：15 加成、5 协同、10 掩蔽。",
+    "TMP 4 组采用 Feller/S 曲线 R：0.26、0.21、0.66、1.55；OAV 法给出 0.67、0.41、0.67、1.12，方法间有分歧。",
+    "样本量小，指标只说明“文献一致性”，不构成人体感官验证。"
+  ]
+}

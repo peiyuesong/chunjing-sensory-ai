@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "name": "醇境·醇感智算",
+  "generated": "2026-11-14",
+  "attributes": 12,
+  "compounds": 20,
+  "extracts": 5,
+  "pairs": 12,
+  "cases": 34,
+  "note": "E1/E2/E3/P0 证据分级见 README；基线感官分为情景先验，不是实测 panel 数据"
+}

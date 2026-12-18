@@ -1,0 +1,134 @@
+[
+  {
+    "a": "tmp",
+    "b": "ethyl_acetate",
+    "attr": "aroma_roast",
+    "R": 0.42,
+    "label": "synergy",
+    "source": "S4",
+    "note": "Feller R=0.26（协同）；OAV R=0.67（加成）；几何均值 0.42±0.18",
+    "kind": "literature",
+    "R_sd": 0.18
+  },
+  {
+    "a": "tmp",
+    "b": "ethyl_butyrate",
+    "attr": "aroma_roast",
+    "R": 0.41,
+    "label": "synergy",
+    "source": "S4",
+    "note": "OAV R=0.41；S曲线 R=0.21，协同稳健",
+    "kind": "literature",
+    "R_sd": 0.08
+  },
+  {
+    "a": "tmp",
+    "b": "ethyl_hexanoate",
+    "attr": "aroma_roast",
+    "R": 0.66,
+    "label": "additive",
+    "source": "S4",
+    "note": "OAV R=0.66；S曲线 R=0.66，加成",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "tmp",
+    "b": "ethyl_lactate",
+    "attr": "aroma_roast",
+    "R": 1.3,
+    "label": "masking",
+    "source": "S4",
+    "note": "Feller R=1.55；OAV R=1.12；几何均值 1.30±0.18",
+    "kind": "literature",
+    "R_sd": 0.18
+  },
+  {
+    "a": "four_ethylguaiacol",
+    "b": "ethyl_hexanoate",
+    "attr": "aroma_fruity",
+    "R": 1.1,
+    "label": "masking",
+    "source": "S8",
+    "note": "酚类掩蔽果香",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "vanillin",
+    "b": "ethyl_hexanoate",
+    "attr": "aroma_sweet",
+    "R": 0.85,
+    "label": "synergy",
+    "source": "S5",
+    "note": "甜香协同",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "beta_damascenone",
+    "b": "linalool",
+    "attr": "aroma_floral",
+    "R": 0.8,
+    "label": "synergy",
+    "source": "S5",
+    "note": "花香协同",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "gamma_EVG",
+    "b": "glutamate",
+    "attr": "taste_umami",
+    "R": 0.75,
+    "label": "synergy",
+    "source": "assumption",
+    "note": "机制演示值：CaSR 增强鲜味，不是实测 R",
+    "kind": "assumption",
+    "R_sd": 0.1
+  },
+  {
+    "a": "gamma_EVG",
+    "b": "ethyl_lactate",
+    "attr": "mouth_body",
+    "R": 0.85,
+    "label": "synergy",
+    "source": "assumption",
+    "note": "机制演示值：kokumi 增强厚度，不是实测 R",
+    "kind": "assumption",
+    "R_sd": 0.1
+  },
+  {
+    "a": "lactic_acid",
+    "b": "ethyl_acetate",
+    "attr": "aroma_fruity",
+    "R": 1.4,
+    "label": "masking",
+    "source": "S9",
+    "note": "乳酸对乙酸乙酯果香掩蔽率最高35%",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "acetic_acid",
+    "b": "ethyl_acetate",
+    "attr": "aroma_fruity",
+    "R": 1.35,
+    "label": "masking",
+    "source": "S9",
+    "note": "尖酸压低果香",
+    "kind": "literature",
+    "R_sd": 0.1
+  },
+  {
+    "a": "luohanguo",
+    "b": "four_ethylguaiacol",
+    "attr": "taste_bitter",
+    "R": 0.6,
+    "label": "masking",
+    "source": "assumption",
+    "note": "机制演示值：甜苷掩苦，不是实测 R",
+    "kind": "assumption",
+    "R_sd": 0.1
+  }
+]

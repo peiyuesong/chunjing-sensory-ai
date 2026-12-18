@@ -1,0 +1,9 @@
+﻿scenario,aroma_fruity,aroma_floral,aroma_sweet,aroma_roast,aroma_cellar,taste_sweet,taste_sour,taste_bitter,taste_umami,mouth_burn,mouth_astringent,mouth_body,aroma_fruity_pass,aroma_floral_pass,aroma_sweet_pass,aroma_roast_pass,aroma_cellar_pass,taste_sweet_pass,taste_sour_pass,taste_bitter_pass,taste_umami_pass,mouth_burn_pass,mouth_astringent_pass,mouth_body_pass,all_pass
+TMP10,,,,1.59,,,,,,,,,,,,True,,,,,,,,,True
+TMP10+EA150,0.312,,,1.568,,,,,,,,,True,,,True,,,,,,,,,True
+TMP10+EL150,,,,1.729,,,,,,,,,,,,True,,,,,,,,,True
+Chenpi1.5,1.025,,,,,,,0.773,,,0.716,,True,,,,,,,True,,,True,,True
+gEVG30,,,,,,,,,1.032,,,1.975,,,,,,,,,True,,,True,True
+Lactic100,-0.19,,,,,,0.793,,,,,,True,,,,,,True,,,,,,True
+Luohanguo+4EG,,,,,0.87,,,-0.906,,,,,,,,,True,,,True,,,,,True
+BetaDamascenone,1.942,1.696,,,,,,,,,,,True,True,,,,,,,,,,,True

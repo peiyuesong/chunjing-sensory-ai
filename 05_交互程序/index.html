@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>醇境·醇感智算｜五粮液基酒外加成分感官增量预测</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">醇</div>
+      <div class="brand-text">
+        <h1>醇境<span class="dot">·</span>醇感智算</h1>
+        <p>五粮液基酒外加成分感官增量预测与调控系统 <span class="ver">v1.9</span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="scenario-switch" id="scenario-switch">
+        <button data-scenario="W52" class="active"><b>52%vol</b><span>第八代五粮液</span></button>
+        <button data-scenario="W39"><b>39%vol</b><span>低度五粮液</span></button>
+      </div>
+      <button class="btn ghost" id="btn-presets">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>示例配方
+      </button>
+      <button class="btn ghost" id="btn-method">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v6"/></svg>模型说明
+      </button>
+      <button class="btn primary" id="btn-report">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>导出报告
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card base-card">
+        <div class="card-head">
+          <h2>基酒状态</h2>
+          <div class="card-head-actions">
+            <span class="tag" id="base-tag">W52</span>
+            <button class="btn tiny ghost" id="btn-batch" title="批次管理">批次</button>
+            <button class="btn tiny ghost" id="btn-base" title="新增/管理自定义基酒">＋基酒</button>
+          </div>
+        </div>
+        <div class="base-name" id="base-name">52%vol 第八代五粮液</div>
+        <p class="base-desc" id="base-desc">以固定品牌/酒度/批次为锚点，只预测“相对于这杯基酒”的增量。</p>
+        <div class="base-metrics" id="base-metrics"></div>
+        <div id="batch-bar" class="batch-bar"></div>
+        <div class="base-notes">
+          <span class="mini-pill">乙醇矩阵 52%</span>
+          <span class="mini-pill">pH ≈ 4.5</span>
+          <span class="mini-pill">骨架酯 4 项</span>
+        </div>
+      </section>
+
+      <section class="card library-card">
+        <div class="card-head">
+          <h2>候选成分库</h2>
+          <div class="card-head-actions">
+            <span class="count" id="lib-count"></span>
+            <button class="btn tiny ghost" id="btn-custom" title="录入缺失/自定义成分">＋</button>
+            <button class="btn tiny ghost" id="btn-data" title="CSV/JSON 数据入口">数据</button>
+            <button class="btn tiny ghost" id="btn-assets" title="数据资产 / 备份 / 分享">资产</button>
+          </div>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="lib-search" type="search" placeholder="搜索成分 / 类别 / 香气…" autocomplete="off">
+        </div>
+        <div class="seg" id="lib-seg">
+          <button data-filter="all" class="active">全部</button>
+          <button data-filter="compound">单体</button>
+          <button data-filter="extract">提取物</button>
+          <button data-filter="kokumi">kokumi</button>
+        </div>
+        <div class="lib-list" id="lib-list"></div>
+      </section>
+    </aside>
+
+    <section class="main">
+      <div class="kpis" id="kpis"></div>
+      <div id="domain-banner" class="domain-banner" hidden></div>
+
+      <div class="grid-2">
+        <section class="card chart-card">
+          <div class="card-head">
+            <h2>感官画像</h2>
+            <span class="hint">0–10 强度分 · 虚线为基酒</span>
+          </div>
+          <div class="chart" id="radar"></div>
+        </section>
+        <section class="card chart-card">
+          <div class="card-head">
+            <h2>相对基酒增量</h2>
+            <span class="hint">点 = 中位数 · 线 = 参数区间（5–95%）</span>
+          </div>
+          <div class="chart" id="delta-bar"></div>
+        </section>
+      </div>
+
+      <section class="card recipe-card">
+        <div class="card-head">
+          <h2>当前配方</h2>
+          <div class="recipe-head-right">
+            <span class="hint" id="recipe-hint">未添加成分，显示基酒本身</span>
+            <button class="btn tiny ghost" id="btn-clear">清空</button>
+          </div>
+        </div>
+        <div id="recipe-list" class="recipe-list"></div>
+      </section>
+
+      <section class="card tabs-card">
+        <div class="tabs" id="tabs">
+          <button data-tab="dose" class="active">剂量—反应</button>
+          <button data-tab="interaction">交互矩阵</button>
+          <button data-tab="uncertainty">不确定性</button>
+          <button data-tab="mechanism">机制解释</button>
+          <button data-tab="process">工艺情景</button>
+          <button data-tab="rd">研发流程</button>
+          <button data-tab="pareto">候选排序</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-dose">
+          <div class="panel-toolbar">
+            <label>属性 <select id="dose-attr"></select></label>
+            <label>成分 <select id="dose-comp"></select></label>
+            <span class="hint" id="dose-hint"></span>
+          </div>
+          <div class="chart tall" id="dose-chart"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-interaction">
+          <div class="panel-toolbar">
+            <span class="hint">R = 实验阈值 / 理论阈值；R&lt;0.5 协同，0.5–1 加成，&gt;1 掩蔽。颜色越绿越协同，越红越掩蔽。交互类别为规则输出，小样本回归校准未通过，仅作方向提示。</span>
+          </div>
+          <div class="chart" id="pair-heatmap"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="pair-table">
+              <thead><tr><th>组合</th><th>目标属性</th><th>R</th><th>类别</th><th>贡献 Δ</th><th>P(协同/加成/掩蔽)</th><th>来源</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-uncertainty">
+          <div class="panel-toolbar">
+            <label>属性 <select id="unc-attr"></select></label>
+            <span class="hint" id="unc-hint"></span>
+          </div>
+          <div class="grid-2">
+            <div class="chart" id="unc-hist"></div>
+            <div class="chart" id="unc-width"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-mechanism">
+          <div class="panel-toolbar">
+            <label>属性 <select id="mech-attr"></select></label>
+            <span class="hint">机制份额是启发式分解，不是因果推断；GPCR 只是解释层，不是感官标签。</span>
+          </div>
+          <div class="grid-2">
+            <div class="chart" id="mech-chart"></div>
+            <div class="mech-notes" id="mech-notes"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-process">
+          <div class="panel-toolbar">
+            <span class="hint">工艺参数只输出“方向/风险”，不进入 12 属性数值公式；所有结论为 P0 工艺先验，需中试/小试验证。</span>
+          </div>
+          <div id="process-controls" class="process-controls"></div>
+          <div id="process-selected" class="process-selected"></div>
+          <div class="process-card process-comp-card">
+            <div class="process-comp-head">
+              <h3>工艺 → 成分（可调情景）</h3>
+              <span class="hint">方向来自文献/工艺常识；幅度由你定，默认 0，不假装有系数</span>
+            </div>
+            <div id="process-components"></div>
+            <div class="process-actions">
+              <button class="btn primary" id="process-to-base">按此生成自定义基酒</button>
+              <span class="hint">会生成 U 级自定义基酒并切换；不写回内置库</span>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="process-card">
+              <h3>风格方向（定性）</h3>
+              <div id="process-style"></div>
+            </div>
+            <div class="process-card">
+              <h3>风险 / 待验证</h3>
+              <div id="process-risk"></div>
+            </div>
+          </div>
+          <div class="note-box">依据：糟醅理化预测/工艺推荐专利的入窖/出窖水分、酸度、淀粉、残留糖与加粮/加糠/打量水/加曲/蒸粮时长；上甑专利的蒸汽压力/冷凝温度/蒸馏曲线；《五粮液低度白酒生产工艺概述》的冷冻过滤/陈酿；其余为工艺常识（P0）。这些材料能支持变量清单和方向，但未提供“工艺参数→12 属性”的配对系数，因此不直接改 12 属性数值；需要时用下方“工艺→成分”调整骨架酯，生成 U 级自定义基酒后再计算。</div>
+        </div>
+
+        <div class="tab-panel" id="tab-rd">
+          <div class="rd-head">
+            <span class="rd-step on">01 市场反馈</span><i>→</i>
+            <span class="rd-step">02 目标画像</span><i>→</i>
+            <span class="rd-step">03 候选筛选</span><i>→</i>
+            <span class="rd-step">04 工艺约束</span><i>→</i>
+            <span class="rd-step">05 小试卡</span>
+          </div>
+          <p class="hint">面向产品经理的研发前置流程：市场反馈 → 目标属性 → 候选筛选 → 工艺约束 → 小试卡。所有输出是规则情景与研发讨论材料，不替代消费者测试/panel/合规。</p>
+          <div class="rd-grid">
+            <div class="rd-card wide">
+              <h3>1. 市场反馈</h3>
+              <textarea id="rd-feedback" placeholder="例：终端反馈香气弱、入口有点冲、酒体偏薄；想做年轻化低度产品。"></textarea>
+              <div id="rd-tags" class="rd-tags"></div>
+              <button class="btn primary" id="rd-parse">解析为研发目标</button>
+              <span class="hint" id="rd-parse-hint">关键词映射，不做“AI 读心”。</span>
+            </div>
+            <div class="rd-card wide">
+              <h3>2. 目标画像</h3>
+              <div id="rd-summary" class="rd-summary"></div>
+              <div id="rd-targets" class="rd-targets"></div>
+            </div>
+            <div class="rd-card wide">
+              <h3>3. 候选筛选</h3>
+              <div class="rd-actions">
+                <button class="btn primary" id="rd-scan">按目标扫描候选</button>
+                <span class="hint">单成分默认剂量；目标分 = Σ 方向×权重×Δ；风险 = 苦/涩/灼烧。</span>
+              </div>
+              <div id="rd-results"></div>
+              <div id="rd-selected"></div>
+            </div>
+            <div class="rd-card">
+              <h3>4. 工艺约束</h3>
+              <div id="rd-process"></div>
+              <label class="rd-note">工艺备注<input id="rd-process-note" type="text" placeholder="入窖/蒸馏/储存约束"></label>
+              <button class="btn tiny ghost" id="rd-goto-process">去工艺情景页细调</button>
+            </div>
+            <div class="rd-card">
+              <h3>5. 小试卡</h3>
+              <div class="rd-project">
+                <label>项目名<input id="rd-project-name" type="text" placeholder="如 年轻化低度新品"></label>
+                <label>目标酒度<input id="rd-project-abv" type="text" placeholder="如 39%vol"></label>
+                <label>价格带<input id="rd-project-price" type="text" placeholder="如 80–120 元"></label>
+                <label>批次/基酒<input id="rd-project-batch" type="text" placeholder="如 B-20261116"></label>
+              </div>
+              <div id="rd-card-preview"></div>
+              <div class="rd-actions">
+                <button class="btn primary" id="rd-export">导出小试卡 HTML</button>
+                <button class="btn ghost" id="rd-save">保存研发项目</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-pareto">
+          <div class="panel-toolbar">
+            <span class="hint">在默认剂量下扫描候选：横轴 = 目标增益，纵轴 = 苦/涩/刺激风险；左上越理想。</span>
+            <div class="target-chips" id="target-chips"></div>
+          </div>
+          <div class="grid-2">
+            <div class="chart tall" id="pareto-chart"></div>
+            <div class="pareto-side">
+              <h3>Pareto 前沿</h3>
+              <div id="pareto-list" class="pareto-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>醇境·醇感智算 v1.9 · 2026-11-19</span>
+    <span>输出为相对基酒的增量方向/区间/交互类别，不是绝对品质或消费者喜好预测。</span>
+    <span>数据：五粮液文献 + 222 组开放混合物 + 习酒二元交互 + 受体/通道机制文献</span>
+  </footer>
+</div>
+
+<!-- 示例配方 -->
+<div class="modal" id="modal-presets" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide">
+    <div class="modal-head">
+      <h2>示例配方</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="modal-sub">点一张卡片，直接装入当前情景。每个示例都对应一条可解释的文献机制。</p>
+    <div class="preset-grid" id="preset-grid"></div>
+  </div>
+</div>
+
+<!-- 模型说明 -->
+<div class="modal" id="modal-method" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide">
+    <div class="modal-head">
+      <h2>模型说明</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="method-body" id="method-body"></div>
+  </div>
+</div>
+
+<!-- 数据补充 / 自定义成分 -->
+<div class="modal" id="modal-custom" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide custom-panel">
+    <div class="modal-head">
+      <h2 id="cu-title">录入自定义成分</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="modal-sub">给缺失/新成分一个“U 级”位置：缺项按同类中位数/类别先验收补，区间自动加宽；只在本机保存，不写入内置库。带 <b>U</b> 徽标的候选仅作情景参考。</p>
+    <div class="custom-form">
+      <div class="form-row">
+        <label>名称<input id="cu-name" type="text" placeholder="如：某酯/某提取物"></label>
+        <label>类型<select id="cu-kind"><option value="compound">单体</option><option value="extract">提取物</option></select></label>
+        <label>类别<input id="cu-cls" list="cu-class-list" placeholder="酯类/酚类/其他"><datalist id="cu-class-list"></datalist></label>
+      </div>
+      <div class="form-row" id="cu-thresholds">
+        <label>香气阈值 mg/L<input id="cu-todor" type="number" step="any" min="0" placeholder="留空自动补"></label>
+        <label>味觉阈值 mg/L<input id="cu-ttaste" type="number" step="any" min="0" placeholder="留空自动补"></label>
+        <label>口感阈值 mg/L<input id="cu-tmouth" type="number" step="any" min="0" placeholder="留空自动补"></label>
+      </div>
+      <div class="form-row" id="cu-max-wrap">
+        <label>最大剂量 mg/L<input id="cu-max" type="number" step="any" min="0" placeholder="留空=阈值×10"></label>
+      </div>
+      <div class="form-row" id="cu-extract" style="display:none">
+        <label>最小剂量 g/L<input id="cu-dmin" type="number" step="any" min="0" placeholder="0.5"></label>
+        <label>最大剂量 g/L<input id="cu-dmax" type="number" step="any" min="0" placeholder="3.0"></label>
+      </div>
+      <h3>影响属性（-1 ~ 1；0 表示不生效）</h3>
+      <div class="effect-grid" id="cu-effects"></div>
+      <div class="form-row">
+        <label>备注 / 来源<input id="cu-note" type="text" placeholder="文献/经验/待补，写一句"></label>
+      </div>
+      <div class="custom-actions">
+        <button class="btn primary" id="cu-save">保存并加入候选库</button>
+        <button class="btn ghost" id="cu-cancel">取消</button>
+        <button class="btn ghost" id="cu-export">导出 JSON</button>
+        <label class="btn ghost file-btn">导入 JSON<input id="cu-import" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <div id="cu-list" class="custom-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 基酒管理 / 自定义基酒 -->
+<div class="modal" id="modal-base" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide custom-panel">
+    <div class="modal-head">
+      <h2 id="bm-title">自定义基酒</h2>
+      <div class="modal-head-actions">
+        <button class="btn tiny ghost" id="bm-back">← 返回酒柜</button>
+        <button class="icon-btn" data-close aria-label="关闭">×</button>
+      </div>
+    </div>
+    <p class="modal-sub">内置 39/45/52 三款；这里是纯自定义基酒页，不预填内置数值。骨架酯与 12 属性基线可手填或点“从模板带出”；选内置模板时留空按模板补，选“自定义”则需填满 4 个骨架酯和 12 个基线。</p>
+    <div class="custom-form">
+      <div class="form-row">
+        <label>基酒名称<input id="bm-name" type="text" placeholder="如：某品牌 45%vol 基酒"></label>
+        <label>酒度 %vol<input id="bm-abv" type="number" min="20" max="70" step="0.1" value="45"></label>
+        <label>pH<input id="bm-ph" type="number" min="3" max="6" step="0.1" value="4.5"></label>
+      </div>
+      <div class="form-row">
+        <label>模板<select id="bm-template"><option value="W52">52%vol 第八代五粮液</option><option value="W39">39%vol 五粮液</option></select></label>
+        <label>备注<input id="bm-desc" type="text" placeholder="来源/批次/假设，写一句"></label>
+      </div>
+      <h3>4 个骨架酯（mg/L）</h3>
+      <div class="effect-grid" id="bm-skeleton"></div>
+      <h3>12 属性基线（0–10）</h3>
+      <div class="effect-grid" id="bm-baseline"></div>
+      <div class="custom-actions">
+        <button class="btn primary" id="bm-save">保存并切换</button>
+        <button class="btn ghost" id="bm-fill">从模板带出</button>
+        <button class="btn ghost" id="bm-cancel">取消</button>
+        <button class="btn ghost" id="bm-export">导出 JSON</button>
+        <label class="btn ghost file-btn">导入 JSON<input id="bm-import" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <div id="bm-list" class="custom-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 批次管理 -->
+<div class="modal" id="modal-batch" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide custom-panel">
+    <div class="modal-head">
+      <h2>批次管理</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="modal-sub">同一基酒可以有多个批次：批次是 U 级情景，不改内置库；切换批次后，骨架酯与 12 属性基线一起进入模型。</p>
+    <div class="batch-toolbar">
+      <button class="btn primary" id="batch-new">＋ 新增批次</button>
+      <span class="hint" id="batch-summary"></span>
+    </div>
+    <div id="batch-list"></div>
+    <div id="batch-form-wrap" hidden>
+      <h3 id="bt-title">新增批次</h3>
+      <div class="form-row">
+        <label>批次编号/名称<input id="bt-name" type="text" placeholder="如 20261115-A"></label>
+        <label>日期<input id="bt-date" type="date"></label>
+        <label>酒度 %vol<input id="bt-abv" type="number" min="20" max="70" step="0.1"></label>
+      </div>
+      <div class="form-row">
+        <label>pH<input id="bt-ph" type="number" min="3" max="6" step="0.1" value="4.5"></label>
+        <label>备注<input id="bt-note" type="text" placeholder="来源/罐号/勾调说明"></label>
+      </div>
+      <h3>4 个骨架酯（mg/L）</h3>
+      <div class="effect-grid" id="bt-skeleton"></div>
+      <h3>12 属性基线（0–10）</h3>
+      <div class="effect-grid" id="bt-baseline"></div>
+      <div class="custom-actions">
+        <button class="btn primary" id="bt-save">保存批次</button>
+        <button class="btn ghost" id="bt-fill">从当前基酒带出</button>
+        <button class="btn ghost" id="bt-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 数据入口 / 质检与补齐 -->
+<div class="modal" id="modal-data" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide custom-panel data-panel">
+    <div class="modal-head">
+      <h2>数据入口 / 质检与统计补齐</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="modal-sub">支持 CSV / TSV / JSON（可粘贴 Excel 表格）。缺失数值用同类中位数或全局中位数补齐，补齐值标 <b>I</b>；不接生成式 AI，不编造测量值。</p>
+    <div class="data-toolbar">
+      <label>数据类型<select id="data-mode"><option value="component">成分数据</option><option value="process">工艺数据</option></select></label>
+      <label class="btn ghost file-btn">上传 CSV/JSON<input id="data-file" type="file" accept=".csv,.tsv,.txt,.json,text/csv,application/json" hidden></label>
+      <button class="btn tiny ghost" id="data-sample">载入示例</button>
+      <button class="btn tiny ghost" id="data-clear">清空</button>
+    </div>
+    <textarea id="data-text" spellcheck="false" placeholder="名称,类型,类别,香气阈值,味觉阈值,口感阈值,果香,花香,...,备注
+新酯A,单体,酯类,1.2,50,,,,,0.4,,,文献待补"></textarea>
+    <div class="data-actions">
+      <button class="btn primary" id="data-parse">解析并检查缺失</button>
+      <span class="hint" id="data-status">先粘贴表格或载入示例。</span>
+    </div>
+    <div id="data-mapping"></div>
+    <div id="data-preview"></div>
+    <div id="data-report"></div>
+    <div class="data-footer">
+      <button class="btn primary" id="data-import" disabled>导入到模型</button>
+      <button class="btn ghost" id="data-export" disabled>导出补齐结果</button>
+      <span class="hint">成分数据会进入自定义库（I/U）；工艺数据会保存为观察集，不进入 12 属性公式。</span>
+    </div>
+  </div>
+</div>
+
+<!-- 数据资产：备份 / 恢复 / 分享 -->
+<div class="modal" id="modal-assets" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide custom-panel">
+    <div class="modal-head">
+      <h2>数据资产 / 备份 / 分享</h2>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <p class="modal-sub">本机数据存在当前浏览器；这里做全量备份、恢复与文件分享。不上传服务器，不依赖网络。</p>
+    <div id="asset-stats" class="asset-stats"></div>
+
+    <div class="asset-section">
+      <h3>全量备份 / 恢复</h3>
+      <div class="asset-actions">
+        <button class="btn primary" id="asset-backup">导出全部数据</button>
+        <label class="btn ghost file-btn">导入备份<input id="asset-import-file" type="file" accept=".json,.cjjz,application/json" hidden></label>
+        <select id="asset-policy" class="asset-select">
+          <option value="skip">冲突：跳过同名</option>
+          <option value="overwrite">冲突：覆盖同名</option>
+          <option value="rename">冲突：重命名导入</option>
+        </select>
+      </div>
+      <div id="asset-pending" class="asset-pending" hidden></div>
+    </div>
+
+    <div class="asset-section">
+      <h3>生成分享包</h3>
+      <div class="asset-checks">
+        <label><input type="checkbox" id="share-entities" checked> 自定义成分</label>
+        <label><input type="checkbox" id="share-bases" checked> 自定义基酒</label>
+        <label><input type="checkbox" id="share-batches" checked> 批次</label>
+        <label><input type="checkbox" id="share-process" checked> 工艺观察集</label>
+        <label><input type="checkbox" id="share-rd" checked> 研发项目</label>
+      </div>
+      <div class="asset-actions">
+        <button class="btn primary" id="asset-share">导出分享包</button>
+        <span class="hint">分享包只含勾选项；对方导入时按上面的冲突策略处理。</span>
+      </div>
+    </div>
+
+    <div class="asset-section">
+      <h3>工艺观察集</h3>
+      <div id="asset-process"></div>
+      <div class="asset-actions">
+        <button class="btn ghost" id="asset-process-export">导出观察集 JSON</button>
+      </div>
+    </div>
+
+    <div class="asset-danger">
+      <b>危险区</b>
+      <span>清空当前浏览器里的配方、自定义成分、基酒/批次、工艺观察集。</span>
+      <button class="btn tiny ghost" id="asset-clear">清空本机数据</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "S1",
+    "cite": "彭智辅, 赵东, 郑佳, 等. 现代风味化学技术比较低度与高度五粮液的风味特征[J]. 酿酒科技, 2018(12): 1915-1920.",
+    "doi": "",
+    "note": "表2：35/39/45/52%vol 五粮液骨架成分 mg/100mL"
+  },
+  {
+    "id": "S2",
+    "cite": "范文来, 徐岩. 白酒风味物质研究进展[J]. 酿酒, 2011.",
+    "doi": "",
+    "note": "骨架成分与阈值背景"
+  },
+  {
+    "id": "S3",
+    "cite": "3种不同年份五粮液酒的关键香气成分分析[J]. 食品科学, 2017, 38(18): 126-131.",
+    "doi": "10.7506/spkx1002-6630-201718020",
+    "note": "30种香气物、FD、浓度"
+  },
+  {
+    "id": "S4",
+    "cite": "白酒中吡嗪类化合物分析及与酯的感知交互作用[J]. 现代食品科技, 2024, 40(11): 348-359.",
+    "doi": "10.13982/j.mfst.1673-9078.2024.11.1141",
+    "note": "TMP×4酯；53%乙醇阈值"
+  },
+  {
+    "id": "S5",
+    "cite": "Key aroma compounds and their perceptual interaction effects on floral note of Chinese Baijiu.",
+    "doi": "",
+    "note": "花香协同/β-大马士酮"
+  },
+  {
+    "id": "S6",
+    "cite": "Ohsu T, et al. Involvement of the calcium-sensing receptor in human taste perception. J Biol Chem, 2010.",
+    "doi": "",
+    "note": "CaSR/γ-EVG kokumi"
+  },
+  {
+    "id": "S7",
+    "cite": "Advances in structure-activity relationships of food-derived umami peptides.",
+    "doi": "",
+    "note": "T1R1/T1R3 鲜味"
+  },
+  {
+    "id": "S8",
+    "cite": "Influences of Non-Volatile Components on the Aroma of Strong-Aroma Baijiu by GC-O.",
+    "doi": "",
+    "note": "Rec A/Rec B 非挥发物"
+  },
+  {
+    "id": "S9",
+    "cite": "Impact of Alcohol Content on Alcohol–Ester Interactions in Qingxiangxing Baijiu. Foods, 2025.",
+    "doi": "10.3390/foods14244290",
+    "note": "16组醇-酯掩蔽；42% vs 53%"
+  },
+  {
+    "id": "S10",
+    "cite": "中药苦味呈现机制、掩味技术及其评价方法研究进展[J]. 中草药, 2024.",
+    "doi": "",
+    "note": "陈皮/佛手/山楂/枸杞；TAS2R配体"
+  },
+  {
+    "id": "S11",
+    "cite": "BitterDB 2024 update on bitter ligands and taste receptors.",
+    "doi": "",
+    "note": "TAS2R配体库"
+  },
+  {
+    "id": "S12",
+    "cite": "Linking astringency and bitterness perception to oral physiology.",
+    "doi": "10.1016/j.foodqual.2025.105805",
+    "note": "唾液/涩感"
+  },
+  {
+    "id": "S13",
+    "cite": "A review on natural sweeteners, sweet taste modulators and bitter masking compounds.",
+    "doi": "",
+    "note": "罗汉果苷/甜味抑制苦味"
+  },
+  {
+    "id": "S14",
+    "cite": "基于GC-O、OAV及Feller加和模型对酱香型习酒特征香气成分的分析[J]. 食品科学, 2023.",
+    "doi": "",
+    "note": "表4：30组酯-含硫化合物"
+  },
+  {
+    "id": "S15",
+    "cite": "Billesbølle C B, et al. Structural basis of odorant recognition by a human odorant receptor. Nature, 2023.",
+    "doi": "10.1038/s41586-023-05798-4",
+    "note": "OR51E2/8F76"
+  },
+  {
+    "id": "S16",
+    "cite": "A sensory-computational framework to decipher and predict binary aroma interactions.",
+    "doi": "10.1016/j.fochx.2026.103806",
+    "note": "OR5M3/呋喃酮体系"
+  },
+  {
+    "id": "S17",
+    "cite": "How broadly tuned olfactory receptors equally recognize their agonists: human OR1G1.",
+    "doi": "",
+    "note": "OR1G1 广谱"
+  },
+  {
+    "id": "S18",
+    "cite": "OR2AT4 sandalwood receptor",
+    "doi": "",
+    "note": "OR2AT4"
+  },
+  {
+    "id": "S19",
+    "cite": "Sweet Aroma Synergistic Enhancement Mechanism of β-Damascenone in Dry Red Wine.",
+    "doi": "",
+    "note": "β-大马士酮协同"
+  },
+  {
+    "id": "S20",
+    "cite": "Structure and activation mechanism of human sweet taste receptor. Nature, 2025.",
+    "doi": "10.1038/s41586-025-09302-6",
+    "note": "TAS1R2/TAS1R3 结构"
+  },
+  {
+    "id": "S21",
+    "cite": "Pharmacology of the umami taste receptor.",
+    "doi": "",
+    "note": "T1R1/T1R3"
+  },
+  {
+    "id": "S22",
+    "cite": "Bitter taste receptor research comes of age: from characterization to modulation of TAS2Rs.",
+    "doi": "",
+    "note": "TAS2R"
+  },
+  {
+    "id": "S23",
+    "cite": "Suppression of hTAS2R16 signaling by umami substances.",
+    "doi": "",
+    "note": "鲜味抑制苦味"
+  },
+  {
+    "id": "S24",
+    "cite": "Cryo-EM structure of the calcium-sensing receptor complexed with kokumi substance γ-glutamyl-valyl-glycine.",
+    "doi": "10.1038/s41598-025-87999-1",
+    "note": "CaSR/γ-EVG 3.55 Å"
+  },
+  {
+    "id": "S25",
+    "cite": "GPRC6A as a second kokumi receptor.",
+    "doi": "",
+    "note": "GPRC6A"
+  },
+  {
+    "id": "S26",
+    "cite": "Trevisani M, et al. Ethanol elicits and potentiates nociceptor responses via the vanilloid receptor-1. Nat Neurosci, 2002.",
+    "doi": "",
+    "note": "TRPV1/乙醇"
+  },
+  {
+    "id": "S27",
+    "cite": "Schwann cells expressing nociceptive channel TRPA1 orchestrate ethanol-evoked neuropathic pain.",
+    "doi": "",
+    "note": "TRPA1/乙醇"
+  },
+  {
+    "id": "S28",
+    "cite": "Dutta Banik D, et al. TRPM4 and TRPM5 are both required for normal signaling in taste receptor cells. PNAS, 2018.",
+    "doi": "",
+    "note": "TRPM4/5"
+  },
+  {
+    "id": "S29",
+    "cite": "G protein-coupled receptors in human fat taste perception.",
+    "doi": "",
+    "note": "GPR120/CD36"
+  },
+  {
+    "id": "S30",
+    "cite": "Rôle de CD36 lingual dans la perception orosensorielle des lipides.",
+    "doi": "",
+    "note": "CD36"
+  },
+  {
+    "id": "S31",
+    "cite": "The receptors and cells for mammalian taste. Nature, 2006.",
+    "doi": "",
+    "note": "酸/咸通道"
+  },
+  {
+    "id": "S32",
+    "cite": "Ma Y, et al. 222 binary mixtures of key odorants. Food Chemistry, 2021, 353: 129483.",
+    "doi": "10.1016/j.foodchem.2021.129483",
+    "note": "54.3/44.8/0.9；73.9/21.7"
+  },
+  {
+    "id": "S33",
+    "cite": "四川省大学生酒类创新创意大赛酒类创新赛道方案（附件3）.",
+    "doi": "",
+    "note": "赛道定位、10页说明书格式、评分规则"
+  },
+  {
+    "id": "S34",
+    "cite": "GB 2760—2024 食品安全国家标准 食品添加剂使用标准.",
+    "doi": "",
+    "note": "合规查询"
+  },
+  {
+    "id": "S35",
+    "cite": "GB/T 17204—2021 饮料酒术语和分类.",
+    "doi": "",
+    "note": "露酒/配制酒分类"
+  },
+  {
+    "id": "S36",
+    "cite": "宜宾产区五粮浓香型白酒风味轮构建及不同浓香型白酒感官差异的解析[J]. 食品与发酵工业, 2024.",
+    "doi": "10.13995/j.cnki.11-1802/ts.044282",
+    "note": "95项风味轮术语"
+  },
+  {
+    "id": "S37",
+    "cite": "全二维气相色谱飞行时间质谱解析五粮液原酒中挥发性组分的特征研究[J]. 酿酒科技, 2022.",
+    "doi": "10.13746/j.njkj.2022198",
+    "note": "513种挥发物"
+  },
+  {
+    "id": "S38",
+    "cite": "五粮液原酒GC-O/AEDA：132个气味区域、126种鉴定物质.",
+    "doi": "10.1021/jf052635t",
+    "note": "FD"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "abv": {
+    "W52": 52.0,
+    "W39": 39.0
+  },
+  "ethanol_density": 0.789,
+  "threshold_ethanol_alpha": 5.0,
+  "burn_per_abv": 0.185,
+  "astringency_per_abv": 0.02,
+  "body_per_abv": 0.015,
+  "sweet_per_abv": -0.01,
+  "temp_ref": 20.0,
+  "temp_aroma_per_c": 0.035,
+  "temp_burn_per_c": 0.03,
+  "ph_ref": 4.5,
+  "sour_per_ph": 0.45,
+  "acid_masking_strength": 0.22,
+  "nonvolatile_body": 0.12
+}

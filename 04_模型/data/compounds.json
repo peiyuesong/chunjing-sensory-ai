@@ -1,0 +1,737 @@
+[
+  {
+    "id": "ethyl_hexanoate",
+    "name": "己酸乙酯",
+    "en": "Ethyl hexanoate",
+    "cas": "123-66-0",
+    "cls": "酯类",
+    "subcls": "脂肪酸乙酯",
+    "base": {
+      "W52": 2086.2,
+      "W39": 1836.1
+    },
+    "base_sigma": 0.08,
+    "base_range": [
+      1800,
+      2400
+    ],
+    "t_odor": 1.11012,
+    "t_taste": 500,
+    "t_mouth": 1000,
+    "max_add": 800,
+    "effects": {
+      "aroma_fruity": 1.0,
+      "aroma_sweet": 0.5,
+      "aroma_floral": 0.2,
+      "aroma_cellar": 0.3,
+      "taste_sweet": 0.05,
+      "taste_bitter": 0.05,
+      "mouth_burn": 0.1,
+      "mouth_astringent": 0.05,
+      "mouth_body": 0.3
+    },
+    "receptors": {
+      "OR1G1": 0.6,
+      "OR5M3": 0.2
+    },
+    "evidence": "E1",
+    "source": "S1;S2",
+    "note": "五粮液第一骨架酯；53%乙醇阈值 1.110 mg/L",
+    "unit": "mg/L",
+    "dose_default": 200
+  },
+  {
+    "id": "ethyl_acetate",
+    "name": "乙酸乙酯",
+    "en": "Ethyl acetate",
+    "cas": "141-78-6",
+    "cls": "酯类",
+    "subcls": "脂肪酸乙酯",
+    "base": {
+      "W52": 859.3,
+      "W39": 689.4
+    },
+    "base_sigma": 0.08,
+    "base_range": [
+      650,
+      1000
+    ],
+    "t_odor": 363.84,
+    "t_taste": 2000,
+    "t_mouth": 3000,
+    "max_add": 500,
+    "effects": {
+      "aroma_fruity": 0.8,
+      "aroma_sweet": 0.3,
+      "aroma_floral": 0.1,
+      "aroma_cellar": 0.2,
+      "taste_sour": 0.1,
+      "mouth_burn": 0.05,
+      "mouth_body": 0.1
+    },
+    "receptors": {
+      "OR1G1": 0.5
+    },
+    "evidence": "E1",
+    "source": "S1;S2",
+    "note": "53%乙醇阈值 363.84 mg/L",
+    "unit": "mg/L",
+    "dose_default": 150
+  },
+  {
+    "id": "ethyl_lactate",
+    "name": "乳酸乙酯",
+    "en": "Ethyl lactate",
+    "cas": "97-64-3",
+    "cls": "酯类",
+    "subcls": "羟基酯",
+    "base": {
+      "W52": 720.6,
+      "W39": 592.7
+    },
+    "base_sigma": 0.08,
+    "base_range": [
+      550,
+      850
+    ],
+    "t_odor": 262.07,
+    "t_taste": 1000,
+    "t_mouth": 800,
+    "max_add": 500,
+    "effects": {
+      "aroma_fruity": 0.4,
+      "aroma_sweet": 0.5,
+      "aroma_floral": 0.1,
+      "aroma_roast": 0.1,
+      "aroma_cellar": 0.2,
+      "taste_sour": 0.05,
+      "taste_bitter": 0.1,
+      "mouth_astringent": 0.1,
+      "mouth_body": 0.4
+    },
+    "receptors": {
+      "OR1G1": 0.3
+    },
+    "evidence": "E1",
+    "source": "S1;S2",
+    "note": "53%乙醇阈值 262.07 mg/L；可掩蔽吡嗪",
+    "unit": "mg/L",
+    "dose_default": 150
+  },
+  {
+    "id": "ethyl_butyrate",
+    "name": "丁酸乙酯",
+    "en": "Ethyl butyrate",
+    "cas": "105-54-4",
+    "cls": "酯类",
+    "subcls": "脂肪酸乙酯",
+    "base": {
+      "W52": 174.5,
+      "W39": 143.4
+    },
+    "base_sigma": 0.08,
+    "base_range": [
+      130,
+      220
+    ],
+    "t_odor": 1.4386,
+    "t_taste": 50,
+    "t_mouth": 200,
+    "max_add": 100,
+    "effects": {
+      "aroma_fruity": 0.9,
+      "aroma_sweet": 0.4,
+      "aroma_floral": 0.1,
+      "aroma_cellar": 0.1,
+      "taste_sour": 0.05,
+      "taste_bitter": 0.05,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR1G1": 0.7
+    },
+    "evidence": "E1",
+    "source": "S1;S2",
+    "note": "53%乙醇阈值 1.439 mg/L",
+    "unit": "mg/L",
+    "dose_default": 30
+  },
+  {
+    "id": "ethyl_valerate",
+    "name": "戊酸乙酯",
+    "en": "Ethyl valerate",
+    "cas": "539-82-2",
+    "cls": "酯类",
+    "subcls": "脂肪酸乙酯",
+    "base": {
+      "W52": 12.0,
+      "W39": 9.0
+    },
+    "base_sigma": 0.25,
+    "base_range": [
+      6,
+      20
+    ],
+    "t_odor": 0.02,
+    "t_taste": 100,
+    "t_mouth": 300,
+    "max_add": 50,
+    "effects": {
+      "aroma_fruity": 0.8,
+      "aroma_sweet": 0.4,
+      "aroma_floral": 0.2,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR1G1": 0.6
+    },
+    "evidence": "E2",
+    "source": "S3",
+    "note": "苹果香；阈值取文献量级",
+    "unit": "mg/L",
+    "dose_default": 5
+  },
+  {
+    "id": "ethyl_octanoate",
+    "name": "辛酸乙酯",
+    "en": "Ethyl octanoate",
+    "cas": "106-32-1",
+    "cls": "酯类",
+    "subcls": "脂肪酸乙酯",
+    "base": {
+      "W52": 20.0,
+      "W39": 15.0
+    },
+    "base_sigma": 0.25,
+    "base_range": [
+      8,
+      35
+    ],
+    "t_odor": 0.005,
+    "t_taste": 200,
+    "t_mouth": 300,
+    "max_add": 50,
+    "effects": {
+      "aroma_fruity": 0.7,
+      "aroma_floral": 0.3,
+      "aroma_sweet": 0.3,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR1G1": 0.4,
+      "OR51E2": 0.3
+    },
+    "evidence": "E2",
+    "source": "S3",
+    "note": "果香/花香，微量增效",
+    "unit": "mg/L",
+    "dose_default": 5
+  },
+  {
+    "id": "ethyl_decanoate",
+    "name": "癸酸乙酯",
+    "en": "Ethyl decanoate",
+    "cas": "110-38-3",
+    "cls": "酯类",
+    "subcls": "长链脂肪酸乙酯",
+    "base": {
+      "W52": 8.0,
+      "W39": 6.0
+    },
+    "base_sigma": 0.25,
+    "base_range": [
+      3,
+      15
+    ],
+    "t_odor": 0.012,
+    "t_taste": 100,
+    "t_mouth": 200,
+    "max_add": 30,
+    "effects": {
+      "aroma_fruity": 0.5,
+      "aroma_sweet": 0.3,
+      "mouth_body": 0.3,
+      "mouth_astringent": 0.05
+    },
+    "receptors": {
+      "OR51E2": 0.5,
+      "GPR120": 0.4
+    },
+    "evidence": "E2",
+    "source": "S3",
+    "note": "长链酯；GPR120 仅作机制证据",
+    "unit": "mg/L",
+    "dose_default": 3
+  },
+  {
+    "id": "tmp",
+    "name": "三甲基吡嗪",
+    "en": "Trimethylpyrazine",
+    "cas": "14667-55-1",
+    "cls": "吡嗪类",
+    "subcls": "烷基吡嗪",
+    "base": {
+      "W52": 3.0,
+      "W39": 2.0
+    },
+    "base_sigma": 0.35,
+    "base_range": [
+      0.5,
+      8
+    ],
+    "t_odor": 20.49,
+    "t_taste": 50,
+    "t_mouth": 100,
+    "max_add": 50,
+    "effects": {
+      "aroma_roast": 1.0,
+      "aroma_sweet": 0.2,
+      "aroma_cellar": 0.2,
+      "taste_bitter": 0.05,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR5M3": 0.4,
+      "OR1G1": 0.2
+    },
+    "evidence": "E1",
+    "source": "S4",
+    "note": "53%乙醇阈值 20.49 mg/L；与不同酯交互方向不同",
+    "unit": "mg/L",
+    "dose_default": 10
+  },
+  {
+    "id": "tetramethylpyrazine",
+    "name": "四甲基吡嗪",
+    "en": "Tetramethylpyrazine",
+    "cas": "1124-11-4",
+    "cls": "吡嗪类",
+    "subcls": "烷基吡嗪",
+    "base": {
+      "W52": 1.5,
+      "W39": 1.0
+    },
+    "base_sigma": 0.35,
+    "base_range": [
+      0.2,
+      4
+    ],
+    "t_odor": 0.09,
+    "t_taste": 20,
+    "t_mouth": 50,
+    "max_add": 20,
+    "effects": {
+      "aroma_roast": 0.8,
+      "aroma_sweet": 0.2,
+      "taste_bitter": 0.1,
+      "mouth_body": 0.3
+    },
+    "receptors": {
+      "OR5M3": 0.5
+    },
+    "evidence": "E2",
+    "source": "S4",
+    "note": "46%乙醇阈值 80-100 µg/L",
+    "unit": "mg/L",
+    "dose_default": 2
+  },
+  {
+    "id": "beta_damascenone",
+    "name": "β-大马士酮",
+    "en": "β-Damascenone",
+    "cas": "23726-93-4",
+    "cls": "萜烯类",
+    "subcls": "降异戊二烯",
+    "base": {
+      "W52": 0.005,
+      "W39": 0.004
+    },
+    "base_sigma": 0.4,
+    "base_range": [
+      0.001,
+      0.02
+    ],
+    "t_odor": 2e-06,
+    "t_taste": 1,
+    "t_mouth": 5,
+    "max_add": 0.05,
+    "effects": {
+      "aroma_floral": 0.9,
+      "aroma_fruity": 0.8,
+      "aroma_sweet": 0.7,
+      "aroma_roast": 0.1,
+      "mouth_body": 0.1
+    },
+    "receptors": {
+      "OR52": 0.8,
+      "OR5M3": 0.1
+    },
+    "evidence": "E2",
+    "source": "S5",
+    "note": "极低阈值；与β-紫罗兰酮/花香物协同",
+    "unit": "mg/L",
+    "dose_default": 0.005
+  },
+  {
+    "id": "linalool",
+    "name": "芳樟醇",
+    "en": "Linalool",
+    "cas": "78-70-6",
+    "cls": "萜烯类",
+    "subcls": "单萜醇",
+    "base": {
+      "W52": 2.0,
+      "W39": 1.5
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      0.5,
+      5
+    ],
+    "t_odor": 0.006,
+    "t_taste": 100,
+    "t_mouth": 200,
+    "max_add": 20,
+    "effects": {
+      "aroma_floral": 1.0,
+      "aroma_sweet": 0.3,
+      "aroma_fruity": 0.2,
+      "mouth_body": 0.1
+    },
+    "receptors": {
+      "OR1G1": 0.7,
+      "OR2AT4": 0.3
+    },
+    "evidence": "E2",
+    "source": "S5",
+    "note": "花香/柑橘；可能调制TRPV1",
+    "unit": "mg/L",
+    "dose_default": 3
+  },
+  {
+    "id": "geraniol",
+    "name": "香叶醇",
+    "en": "Geraniol",
+    "cas": "106-24-1",
+    "cls": "萜烯类",
+    "subcls": "单萜醇",
+    "base": {
+      "W52": 0.5,
+      "W39": 0.4
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      0.1,
+      2
+    ],
+    "t_odor": 0.02,
+    "t_taste": 100,
+    "t_mouth": 200,
+    "max_add": 10,
+    "effects": {
+      "aroma_floral": 1.0,
+      "aroma_sweet": 0.4,
+      "aroma_fruity": 0.2
+    },
+    "receptors": {
+      "OR1G1": 0.6
+    },
+    "evidence": "E2",
+    "source": "S5",
+    "note": "玫瑰香",
+    "unit": "mg/L",
+    "dose_default": 2
+  },
+  {
+    "id": "four_ethylguaiacol",
+    "name": "4-乙基愈创木酚",
+    "en": "4-Ethylguaiacol",
+    "cas": "2785-89-9",
+    "cls": "酚类",
+    "subcls": "挥发性酚",
+    "base": {
+      "W52": 2.0,
+      "W39": 1.2
+    },
+    "base_sigma": 0.35,
+    "base_range": [
+      0.3,
+      6
+    ],
+    "t_odor": 0.02,
+    "t_taste": 5,
+    "t_mouth": 20,
+    "max_add": 10,
+    "effects": {
+      "aroma_cellar": 1.0,
+      "aroma_roast": 0.5,
+      "aroma_sweet": 0.2,
+      "taste_bitter": 0.2,
+      "mouth_astringent": 0.3,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR5M3": 0.7,
+      "OR51E2": 0.2,
+      "TAS2R14": 0.3,
+      "TAS2R38": 0.2
+    },
+    "evidence": "E2",
+    "source": "S5;S8",
+    "note": "窖香/烟熏；高剂量涩苦风险",
+    "unit": "mg/L",
+    "dose_default": 1
+  },
+  {
+    "id": "vanillin",
+    "name": "香草醛",
+    "en": "Vanillin",
+    "cas": "121-33-5",
+    "cls": "酚类",
+    "subcls": "酚醛",
+    "base": {
+      "W52": 1.0,
+      "W39": 0.7
+    },
+    "base_sigma": 0.35,
+    "base_range": [
+      0.2,
+      3
+    ],
+    "t_odor": 0.2,
+    "t_taste": 100,
+    "t_mouth": 200,
+    "max_add": 20,
+    "effects": {
+      "aroma_sweet": 1.0,
+      "aroma_floral": 0.2,
+      "aroma_cellar": 0.2,
+      "taste_bitter": 0.1,
+      "mouth_body": 0.2
+    },
+    "receptors": {
+      "OR5M3": 0.6,
+      "OR1G1": 0.2,
+      "TAS2R14": 0.2
+    },
+    "evidence": "E2",
+    "source": "S5;S8",
+    "note": "甜香/香草；与酯类可能协同",
+    "unit": "mg/L",
+    "dose_default": 2
+  },
+  {
+    "id": "gamma_EVG",
+    "name": "γ-谷氨酰-缬氨酰-甘氨酸",
+    "en": "γ-Glu-Val-Gly",
+    "cas": "388571-54-5",
+    "cls": "kokumi肽",
+    "subcls": "γ-谷氨酰肽",
+    "base": {
+      "W52": 0.0,
+      "W39": 0.0
+    },
+    "base_sigma": 0.0,
+    "base_range": [
+      0,
+      0
+    ],
+    "t_odor": 1000,
+    "t_taste": 10,
+    "t_mouth": 20,
+    "max_add": 100,
+    "effects": {
+      "taste_umami": 0.4,
+      "taste_sweet": 0.3,
+      "mouth_body": 0.8
+    },
+    "receptors": {
+      "CaSR": 1.0,
+      "GPRC6A": 0.2
+    },
+    "evidence": "E3",
+    "source": "S6",
+    "note": "CaSR 强激动剂；不贡献独立味质，主要增强厚度/持续感",
+    "unit": "mg/L",
+    "dose_default": 30
+  },
+  {
+    "id": "glutamate",
+    "name": "谷氨酸",
+    "en": "L-Glutamate",
+    "cas": "56-86-0",
+    "cls": "氨基酸",
+    "subcls": "酸性氨基酸",
+    "base": {
+      "W52": 80.0,
+      "W39": 70.0
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      30,
+      200
+    ],
+    "t_odor": 1000,
+    "t_taste": 300,
+    "t_mouth": 500,
+    "max_add": 1000,
+    "effects": {
+      "taste_umami": 1.0,
+      "taste_sweet": 0.2,
+      "taste_sour": 0.1,
+      "mouth_body": 0.4
+    },
+    "receptors": {
+      "TAS1R1_TAS1R3": 1.0,
+      "CaSR": 0.3,
+      "mGluR4": 0.4
+    },
+    "evidence": "E2",
+    "source": "S7",
+    "note": "鲜味主配体；与5'-核苷酸协同",
+    "unit": "mg/L",
+    "dose_default": 300
+  },
+  {
+    "id": "aspartate",
+    "name": "天冬氨酸",
+    "en": "L-Aspartate",
+    "cas": "56-84-8",
+    "cls": "氨基酸",
+    "subcls": "酸性氨基酸",
+    "base": {
+      "W52": 30.0,
+      "W39": 25.0
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      10,
+      80
+    ],
+    "t_odor": 1000,
+    "t_taste": 500,
+    "t_mouth": 800,
+    "max_add": 500,
+    "effects": {
+      "taste_umami": 0.8,
+      "taste_sour": 0.3,
+      "mouth_body": 0.3
+    },
+    "receptors": {
+      "TAS1R1_TAS1R3": 0.8
+    },
+    "evidence": "E2",
+    "source": "S7",
+    "note": "鲜味/酸味氨基酸",
+    "unit": "mg/L",
+    "dose_default": 150
+  },
+  {
+    "id": "glycine",
+    "name": "甘氨酸",
+    "en": "Glycine",
+    "cas": "56-40-6",
+    "cls": "氨基酸",
+    "subcls": "甜味氨基酸",
+    "base": {
+      "W52": 20.0,
+      "W39": 18.0
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      8,
+      50
+    ],
+    "t_odor": 1000,
+    "t_taste": 1000,
+    "t_mouth": 1500,
+    "max_add": 500,
+    "effects": {
+      "taste_sweet": 0.6,
+      "taste_umami": 0.4,
+      "mouth_body": 0.3
+    },
+    "receptors": {
+      "TAS1R2_TAS1R3": 0.4,
+      "TAS1R1_TAS1R3": 0.3
+    },
+    "evidence": "E2",
+    "source": "S7",
+    "note": "甜味/鲜味氨基酸；高剂量有异味风险",
+    "unit": "mg/L",
+    "dose_default": 200
+  },
+  {
+    "id": "lactic_acid",
+    "name": "乳酸",
+    "en": "Lactic acid",
+    "cas": "50-21-5",
+    "cls": "有机酸",
+    "subcls": "羟基酸",
+    "base": {
+      "W52": 120.0,
+      "W39": 100.0
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      50,
+      250
+    ],
+    "t_odor": 1000,
+    "t_taste": 100,
+    "t_mouth": 200,
+    "max_add": 500,
+    "effects": {
+      "taste_sour": 0.8,
+      "taste_umami": 0.1,
+      "taste_bitter": 0.05,
+      "mouth_astringent": 0.1,
+      "mouth_body": 0.4
+    },
+    "receptors": {
+      "ASIC1a": 0.6,
+      "PKD2L1": 0.5
+    },
+    "evidence": "E2",
+    "source": "S9",
+    "note": "酸味/醇厚；高剂量压果香",
+    "unit": "mg/L",
+    "dose_default": 100
+  },
+  {
+    "id": "acetic_acid",
+    "name": "乙酸",
+    "en": "Acetic acid",
+    "cas": "64-19-7",
+    "cls": "有机酸",
+    "subcls": "短链脂肪酸",
+    "base": {
+      "W52": 50.0,
+      "W39": 40.0
+    },
+    "base_sigma": 0.3,
+    "base_range": [
+      20,
+      100
+    ],
+    "t_odor": 100,
+    "t_taste": 20,
+    "t_mouth": 100,
+    "max_add": 300,
+    "effects": {
+      "taste_sour": 1.0,
+      "taste_bitter": 0.1,
+      "mouth_burn": 0.4,
+      "mouth_body": 0.1
+    },
+    "receptors": {
+      "ASIC1a": 0.7,
+      "TRPV1": 0.2
+    },
+    "evidence": "E2",
+    "source": "S9",
+    "note": "酸味/刺激；过量尖酸",
+    "unit": "mg/L",
+    "dose_default": 30
+  }
+]

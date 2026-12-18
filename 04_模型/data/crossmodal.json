@@ -1,0 +1,58 @@
+{
+  "aroma_to_taste": {
+    "aroma_fruity": {
+      "taste_sweet": 0.12,
+      "taste_sour": -0.02,
+      "taste_bitter": 0.03,
+      "taste_umami": 0.02
+    },
+    "aroma_floral": {
+      "taste_sweet": 0.08,
+      "taste_sour": 0.0,
+      "taste_bitter": 0.02,
+      "taste_umami": 0.0
+    },
+    "aroma_sweet": {
+      "taste_sweet": 0.1,
+      "taste_sour": 0.0,
+      "taste_bitter": 0.03,
+      "taste_umami": 0.02
+    },
+    "aroma_roast": {
+      "taste_sweet": 0.03,
+      "taste_sour": 0.0,
+      "taste_bitter": -0.02,
+      "taste_umami": 0.08
+    },
+    "aroma_cellar": {
+      "taste_sweet": 0.02,
+      "taste_sour": 0.0,
+      "taste_bitter": 0.02,
+      "taste_umami": 0.06
+    }
+  },
+  "taste_to_mouth": {
+    "taste_sweet": {
+      "mouth_body": 0.08,
+      "mouth_burn": -0.03
+    },
+    "taste_sour": {
+      "mouth_astringent": 0.05,
+      "mouth_burn": 0.04
+    },
+    "taste_bitter": {
+      "mouth_astringent": 0.1,
+      "mouth_body": -0.02
+    },
+    "taste_umami": {
+      "mouth_body": 0.1,
+      "mouth_astringent": -0.02
+    }
+  },
+  "kokumi_gain": {
+    "taste_sweet": 0.12,
+    "taste_umami": 0.15,
+    "mouth_body": 0.2,
+    "mouth_astringent": -0.03
+  }
+}

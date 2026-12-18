@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>醇境·感官解码室｜交互讲解</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="seal">醇</div>
+    <div>
+      <b>感官解码室</b>
+      <span>把“加一点为什么变”拆开看</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#overview">总览</a>
+    <a href="#dose">加成分</a>
+    <a href="#interaction">交互</a>
+    <a href="#layers">五层</a>
+    <a href="#quiz">小测</a>
+    <a href="#glossary">词典</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <div>
+      <p class="eyebrow">醇境·醇感智算 · 交互讲解 v1.0</p>
+      <h1>为什么加一点成分，<br><em>感官就变了？</em></h1>
+      <p class="lead">不是“成分表直接等于感官”，而是：浓度 → 阈值/OAV → 单成分效应 → 交互 → 基质 → 区间。这个页面让你亲手拖一遍。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#dose">先做一次加成分实验</a>
+        <a class="btn ghost" href="#layers">看五层架构</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 300">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="45%" r="50%">
+            <stop offset="0" stop-color="#A8B86A" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#2E6B5E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="180" cy="150" rx="150" ry="110" fill="url(#g)"/>
+        <path d="M40 170 Q120 145 180 170 T320 170" fill="none" stroke="#2E6B5E" stroke-opacity=".35"/>
+        <path d="M40 190 Q120 165 180 190 T320 190" fill="none" stroke="#2E6B5E" stroke-opacity=".22"/>
+        <path d="M40 210 Q120 185 180 210 T320 210" fill="none" stroke="#2E6B5E" stroke-opacity=".14"/>
+        <circle cx="180" cy="150" r="7" fill="#2E6B5E"/>
+        <circle cx="180" cy="150" r="16" fill="none" stroke="#2E6B5E" stroke-opacity=".4"/>
+        <circle cx="180" cy="150" r="28" fill="none" stroke="#2E6B5E" stroke-opacity=".22"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div><b>1</b><span>基酒锚定<br><small>先定 c0 / y0</small></span></div>
+    <div><b>2</b><span>剂量反应<br><small>OAV 变，Δ 变</small></span></div>
+    <div><b>3</b><span>二元交互<br><small>R 决定协同/掩蔽</small></span></div>
+    <div><b>4</b><span>基质/跨模态<br><small>酸、多酚、香气串味</small></span></div>
+    <div><b>5</b><span>输出区间<br><small>中位数 + 5–95%</small></span></div>
+  </section>
+
+  <!-- ---------------- dose ---------------- -->
+  <section class="section" id="dose">
+    <div class="section-head">
+      <p class="eyebrow">实验一 · 单成分</p>
+      <h2>加一个成分，某个感官为什么变？</h2>
+      <p>选一个成分、一个属性，拖剂量。右边会一步步告诉你：本底多少、阈值多少、OAV 怎么变、最后 Δ 多少。</p>
+    </div>
+
+    <div class="lab">
+      <aside class="controls">
+        <label>基酒
+          <select id="scenario">
+            <option value="W52">52%vol 第八代五粮液</option>
+            <option value="W45">45%vol 五粮液</option>
+            <option value="W39">39%vol 五粮液</option>
+          </select>
+        </label>
+        <label>成分
+          <select id="compound"></select>
+        </label>
+        <label>感官属性
+          <select id="attr"></select>
+        </label>
+        <label class="range-label">添加量
+          <output id="doseOut"></output>
+          <input id="dose" type="range" min="0" max="1" step="0.001" value="0">
+        </label>
+        <p class="hint" id="doseHint">拖动滑块，右侧数字会同步。</p>
+      </aside>
+
+      <div class="lab-main">
+        <div class="chain" id="chain">
+          <div class="chain-step"><span>本底 c0</span><b id="c0">—</b><small>mg/L</small></div>
+          <i>→</i>
+          <div class="chain-step"><span>阈值 T</span><b id="th">—</b><small>mg/L</small></div>
+          <i>→</i>
+          <div class="chain-step"><span>OAV 0 → 1</span><b id="oav">—</b><small>—</small></div>
+          <i>→</i>
+          <div class="chain-step"><span>ΔOAV</span><b id="doav">—</b><small>log10</small></div>
+          <i>→</i>
+          <div class="chain-step accent"><span>Δ 属性</span><b id="delta">—</b><small>0–10</small></div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="curve" viewBox="0 0 640 240" role="img" aria-label="剂量反应曲线"></svg>
+          <div class="chart-note" id="curveNote"></div>
+        </div>
+
+        <div class="explain" id="doseExplain"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- interaction ---------------- -->
+  <section class="section alt" id="interaction">
+    <div class="section-head">
+      <p class="eyebrow">实验二 · 二元交互</p>
+      <h2>为什么换个搭档，方向会反过来？</h2>
+      <p>先看两个成分各自把属性推多少，再看 R 把“一起放”变成协同、加成还是掩蔽。</p>
+    </div>
+
+    <div class="lab">
+      <aside class="controls">
+        <label>组合
+          <select id="pair"></select>
+        </label>
+        <label class="range-label">R（实验阈值 / 理论阈值）
+          <output id="rOut"></output>
+          <input id="r" type="range" min="0.2" max="2" step="0.01" value="1">
+        </label>
+        <label class="range-label">成分 A 剂量
+          <output id="doseAOut"></output>
+          <input id="doseA" type="range" min="0" max="1" step="0.001" value="0">
+        </label>
+        <label class="range-label">成分 B 剂量
+          <output id="doseBOut"></output>
+          <input id="doseB" type="range" min="0" max="1" step="0.001" value="0">
+        </label>
+        <p class="hint">教学简化：这里只算交互项，不含基质/噪声；真实页面的总 Δ 还会加 L3 和 panel noise。</p>
+      </aside>
+
+      <div class="lab-main">
+        <div class="pair-head">
+          <div><span id="pairA">—</span><b id="soloA">—</b></div>
+          <div class="r-badge" id="rBadge">—</div>
+          <div><span id="pairB">—</span><b id="soloB">—</b></div>
+        </div>
+        <div class="bar-area">
+          <div class="bar-row"><span>A 单独</span><div class="bar-track"><div id="barA" class="bar"></div></div><b id="barAVal">—</b></div>
+          <div class="bar-row"><span>B 单独</span><div class="bar-track"><div id="barB" class="bar"></div></div><b id="barBVal">—</b></div>
+          <div class="bar-row"><span>交互 g</span><div class="bar-track"><div id="barG" class="bar interaction"></div></div><b id="barGVal">—</b></div>
+          <div class="bar-row total"><span>合计</span><div class="bar-track"><div id="barT" class="bar total"></div></div><b id="barTVal">—</b></div>
+        </div>
+        <div class="formula" id="pairFormula"></div>
+        <div class="explain" id="pairExplain"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- layers ---------------- -->
+  <section class="section" id="layers">
+    <div class="section-head">
+      <p class="eyebrow">架构 · 两个五层，别混了</p>
+      <h2>模型五步 vs 软件五层</h2>
+      <p>“五层”有两个意思：模型从基酒到输出是五步；软件从数据到存储是五层。下面用同一张图对齐。</p>
+      <div class="toggle">
+        <button class="active" data-view="model">模型五步</button>
+        <button data-view="software">软件五层</button>
+      </div>
+    </div>
+
+    <div class="layer-map" id="layerMap"></div>
+    <div class="layer-detail" id="layerDetail"></div>
+
+    <details class="magic">
+      <summary>公式不是魔法：哪些是论文，哪些是工程假设？</summary>
+      <div class="magic-body">
+        <p><b>OAV = c / T</b>：风味化学的标准做法。</p>
+        <p><b>log10(1+OAV)</b>：对数压缩，避免浓度一高就线性爆掉。</p>
+        <p><b>tanh(2 × ΔOAV)</b>：工程饱和函数，<em>不是某篇论文原式</em>；它让高剂量趋近上限。</p>
+        <p><b>R = 实验阈值 / 理论阈值</b>：二元混合物研究里的概念；0.5/1.0 的分类线是模型约定。</p>
+        <p><b>g = strength × sqrt(...) / min(...)</b>：本项目的交互近似式，<em>不是 canonical 公式</em>。</p>
+        <p><b>基质/跨模态系数</b>：表型代理；没有蛋白/唾液数据，不能讲成蛋白机制。</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ---------------- quiz ---------------- -->
+  <section class="section alt" id="quiz">
+    <div class="section-head">
+      <p class="eyebrow">小测 · 5 题</p>
+      <h2>能不能讲透？</h2>
+      <p>选完立即反馈；答错会解释。</p>
+    </div>
+    <div id="quizBox"></div>
+    <div class="quiz-foot"><b id="score">0 / 5</b><button class="btn ghost" id="resetQuiz">重做</button></div>
+  </section>
+
+  <!-- ---------------- glossary ---------------- -->
+  <section class="section" id="glossary">
+    <div class="section-head">
+      <p class="eyebrow">词典</p>
+      <h2>把词说人话</h2>
+    </div>
+    <div class="glossary" id="glossaryBox"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>醇境·感官解码室｜讲解版 v1.0｜数值来自 V1.9 data.js</span>
+  <span>教学用途：不替代 panel / 小试 / 合规</span>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

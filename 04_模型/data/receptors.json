@@ -1,0 +1,222 @@
+[
+  {
+    "id": "OR51E2",
+    "name": "OR51E2",
+    "family": "嗅觉受体 OR",
+    "type": "Class A GPCR",
+    "ligand": "丙酸、短链脂肪酸",
+    "structure": "PDB 8F76（2023，约3.1 Å）",
+    "role": "羧酸类识别模板",
+    "evidence": "E3",
+    "source": "S15"
+  },
+  {
+    "id": "OR5M3",
+    "name": "OR5M3",
+    "family": "嗅觉受体 OR",
+    "type": "Class A GPCR",
+    "ligand": "呋喃酮、愈创木酚、香草醛、吡嗪",
+    "structure": "同源模型/AlphaFold",
+    "role": "焙烤/甜香/烟熏",
+    "evidence": "E3",
+    "source": "S16"
+  },
+  {
+    "id": "OR1G1",
+    "name": "OR1G1",
+    "family": "嗅觉受体 OR",
+    "type": "Class A GPCR",
+    "ligand": "宽谱：酯、醇、萜烯",
+    "structure": "同源模型",
+    "role": "果香/花香广谱受体",
+    "evidence": "E3",
+    "source": "S17"
+  },
+  {
+    "id": "OR2AT4",
+    "name": "OR2AT4",
+    "family": "嗅觉受体 OR",
+    "type": "Class A GPCR",
+    "ligand": "檀香醇、木质香",
+    "structure": "同源模型",
+    "role": "木质/檀香",
+    "evidence": "E3",
+    "source": "S18"
+  },
+  {
+    "id": "OR52",
+    "name": "OR52 家族",
+    "family": "嗅觉受体 OR",
+    "type": "Class A GPCR",
+    "ligand": "β-大马士酮",
+    "structure": "同源模型",
+    "role": "花香协同（机制假设）",
+    "evidence": "E3",
+    "source": "S19"
+  },
+  {
+    "id": "TAS1R2_TAS1R3",
+    "name": "TAS1R2/TAS1R3",
+    "family": "味觉受体 T1R",
+    "type": "Class C GPCR 异源二聚体",
+    "ligand": "糖、甜味剂、甘氨酸、罗汉果苷",
+    "structure": "2025 冷冻电镜（三氯蔗糖结合态）",
+    "role": "甜味",
+    "evidence": "E3",
+    "source": "S20"
+  },
+  {
+    "id": "TAS1R1_TAS1R3",
+    "name": "TAS1R1/TAS1R3",
+    "family": "味觉受体 T1R",
+    "type": "Class C GPCR 异源二聚体",
+    "ligand": "谷氨酸、天冬氨酸、5'-核苷酸",
+    "structure": "同源模型/冷冻电镜",
+    "role": "鲜味",
+    "evidence": "E3",
+    "source": "S21"
+  },
+  {
+    "id": "TAS2R14",
+    "name": "TAS2R14",
+    "family": "苦味受体 TAS2R",
+    "type": "Class A GPCR",
+    "ligand": "川陈皮素、柚皮素、黄芩苷、绿原酸",
+    "structure": "AlphaFold/同源模型",
+    "role": "苦味（多配体）",
+    "evidence": "E3",
+    "source": "S10;S22"
+  },
+  {
+    "id": "TAS2R38",
+    "name": "TAS2R38",
+    "family": "苦味受体 TAS2R",
+    "type": "Class A GPCR",
+    "ligand": "PROP/PTC、柠檬苦素",
+    "structure": "AlphaFold/同源模型",
+    "role": "苦味（个体差异大）",
+    "evidence": "E3",
+    "source": "S22"
+  },
+  {
+    "id": "TAS2R10",
+    "name": "TAS2R10",
+    "family": "苦味受体 TAS2R",
+    "type": "Class A GPCR",
+    "ligand": "莲心碱、苦味生物碱",
+    "structure": "AlphaFold/同源模型",
+    "role": "苦味（生物碱）",
+    "evidence": "E3",
+    "source": "S22"
+  },
+  {
+    "id": "TAS2R16",
+    "name": "TAS2R16",
+    "family": "苦味受体 TAS2R",
+    "type": "Class A GPCR",
+    "ligand": "β-葡萄糖苷、水杨苷",
+    "structure": "AlphaFold/同源模型",
+    "role": "苦味；可被鲜味物质抑制",
+    "evidence": "E3",
+    "source": "S23"
+  },
+  {
+    "id": "CaSR",
+    "name": "CaSR",
+    "family": "kokumi 受体",
+    "type": "Class C GPCR",
+    "ligand": "γ-Glu-Val-Gly、Ca²⁺、氨基酸",
+    "structure": "2025 冷冻电镜（γ-EVG 复合物，3.55 Å）",
+    "role": "kokumi/厚度/持续感",
+    "evidence": "E3",
+    "source": "S24"
+  },
+  {
+    "id": "GPRC6A",
+    "name": "GPRC6A",
+    "family": "kokumi 受体",
+    "type": "Class C GPCR",
+    "ligand": "鸟氨酸、碱性氨基酸",
+    "structure": "同源模型",
+    "role": "kokumi（第二受体）",
+    "evidence": "E3",
+    "source": "S25"
+  },
+  {
+    "id": "TRPV1",
+    "name": "TRPV1",
+    "family": "三叉神经通道",
+    "type": "TRP 离子通道（非 GPCR）",
+    "ligand": "乙醇、辣椒素、酸、热",
+    "structure": "冷冻电镜",
+    "role": "灼烧/辛辣",
+    "evidence": "E3",
+    "source": "S26"
+  },
+  {
+    "id": "TRPA1",
+    "name": "TRPA1",
+    "family": "三叉神经通道",
+    "type": "TRP 离子通道（非 GPCR）",
+    "ligand": "芥末油、丙烯醛、冷刺激",
+    "structure": "冷冻电镜",
+    "role": "刺麻/刺痛",
+    "evidence": "E3",
+    "source": "S27"
+  },
+  {
+    "id": "TRPM5",
+    "name": "TRPM5/TRPM4",
+    "family": "味觉下游通道",
+    "type": "TRP 离子通道（非 GPCR）",
+    "ligand": "细胞内 Ca²⁺",
+    "structure": "冷冻电镜",
+    "role": "甜/苦/鲜共同下游，不作独立受体",
+    "evidence": "E3",
+    "source": "S28"
+  },
+  {
+    "id": "GPR120",
+    "name": "GPR120",
+    "family": "脂肪感知",
+    "type": "Class A GPCR",
+    "ligand": "长链脂肪酸",
+    "structure": "冷冻电镜",
+    "role": "油脂感/醇厚（增强子，非独立触发器）",
+    "evidence": "E3",
+    "source": "S29"
+  },
+  {
+    "id": "CD36",
+    "name": "CD36",
+    "family": "脂肪感知",
+    "type": "清道夫受体（非 GPCR）",
+    "ligand": "长链脂肪酸",
+    "structure": "冷冻电镜",
+    "role": "口腔脂肪感知",
+    "evidence": "E3",
+    "source": "S30"
+  },
+  {
+    "id": "ASIC1a",
+    "name": "ASIC1a/PKD2L1",
+    "family": "酸味通道",
+    "type": "离子通道（非 GPCR）",
+    "ligand": "H⁺、有机酸",
+    "structure": "冷冻电镜",
+    "role": "酸味",
+    "evidence": "E3",
+    "source": "S31"
+  },
+  {
+    "id": "protein_binding",
+    "name": "唾液蛋白结合",
+    "family": "涩感机制",
+    "type": "胶体/界面（非受体）",
+    "ligand": "多酚、单宁、乙醇",
+    "structure": "—",
+    "role": "涩感/收敛",
+    "evidence": "E3",
+    "source": "S12"
+  }
+]

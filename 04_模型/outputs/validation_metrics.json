@@ -1,0 +1,147 @@
+{
+  "rule_consistency": {
+    "rows": [
+      {
+        "a": "三甲基吡嗪",
+        "b": "乙酸乙酯",
+        "R_lit": 0.26,
+        "label_lit": "synergy",
+        "R_model": 0.42,
+        "label_model": "synergy",
+        "consistent": true
+      },
+      {
+        "a": "三甲基吡嗪",
+        "b": "丁酸乙酯",
+        "R_lit": 0.21,
+        "label_lit": "synergy",
+        "R_model": 0.41,
+        "label_model": "synergy",
+        "consistent": true
+      },
+      {
+        "a": "三甲基吡嗪",
+        "b": "己酸乙酯",
+        "R_lit": 0.66,
+        "label_lit": "additive",
+        "R_model": 0.66,
+        "label_model": "additive",
+        "consistent": true
+      },
+      {
+        "a": "三甲基吡嗪",
+        "b": "乳酸乙酯",
+        "R_lit": 1.55,
+        "label_lit": "masking",
+        "R_model": 1.3,
+        "label_model": "masking",
+        "consistent": true
+      }
+    ],
+    "accuracy": 1.0
+  },
+  "prior222": {
+    "n": 20000,
+    "sim_synergy": 0.0096,
+    "sim_independence": 0.54855,
+    "sim_masking": 0.44185,
+    "lit_synergy": 0.009,
+    "lit_independence": 0.543,
+    "lit_masking": 0.448,
+    "note": "阈值 0.95/1.05 为“基本不变”的近似；222 原文的独立/掩蔽/协同定义不同，只作分布量级对照"
+  },
+  "scenario_checks": [
+    {
+      "scenario": "TMP10",
+      "aroma_roast": 1.59,
+      "aroma_roast_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "TMP10+EA150",
+      "aroma_roast": 1.568,
+      "aroma_roast_pass": true,
+      "aroma_fruity": 0.312,
+      "aroma_fruity_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "TMP10+EL150",
+      "aroma_roast": 1.729,
+      "aroma_roast_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "Chenpi1.5",
+      "taste_bitter": 0.773,
+      "taste_bitter_pass": true,
+      "mouth_astringent": 0.716,
+      "mouth_astringent_pass": true,
+      "aroma_fruity": 1.025,
+      "aroma_fruity_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "gEVG30",
+      "taste_umami": 1.032,
+      "taste_umami_pass": true,
+      "mouth_body": 1.975,
+      "mouth_body_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "Lactic100",
+      "taste_sour": 0.793,
+      "taste_sour_pass": true,
+      "aroma_fruity": -0.19,
+      "aroma_fruity_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "Luohanguo+4EG",
+      "taste_bitter": -0.906,
+      "taste_bitter_pass": true,
+      "aroma_cellar": 0.87,
+      "aroma_cellar_pass": true,
+      "all_pass": true
+    },
+    {
+      "scenario": "BetaDamascenone",
+      "aroma_floral": 1.696,
+      "aroma_floral_pass": true,
+      "aroma_fruity": 1.942,
+      "aroma_fruity_pass": true,
+      "all_pass": true
+    }
+  ],
+  "mc_convergence": [
+    {
+      "n_mc": 200,
+      "roast_delta": 1.558,
+      "roast_p05": 1.052,
+      "roast_p95": 2.077,
+      "fruity_delta": 0.307
+    },
+    {
+      "n_mc": 500,
+      "roast_delta": 1.575,
+      "roast_p05": 0.98,
+      "roast_p95": 2.15,
+      "fruity_delta": 0.305
+    },
+    {
+      "n_mc": 1000,
+      "roast_delta": 1.595,
+      "roast_p05": 0.978,
+      "roast_p95": 2.153,
+      "fruity_delta": 0.319
+    },
+    {
+      "n_mc": 2000,
+      "roast_delta": 1.579,
+      "roast_p05": 0.977,
+      "roast_p95": 2.151,
+      "fruity_delta": 0.334
+    }
+  ]
+}

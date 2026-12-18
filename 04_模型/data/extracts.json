@@ -1,0 +1,201 @@
+[
+  {
+    "id": "chenpi",
+    "name": "陈皮提取物",
+    "en": "Citrus reticulata peel extract",
+    "part": "果皮",
+    "dose_min": 0.5,
+    "dose_max": 5.0,
+    "dose_unit": "g/L",
+    "unknown": 0.35,
+    "batch_cv": 0.25,
+    "effects": {
+      "aroma_fruity": 0.6,
+      "aroma_floral": 0.4,
+      "aroma_sweet": 0.2,
+      "taste_sour": 0.1,
+      "taste_bitter": 0.5,
+      "mouth_astringent": 0.4,
+      "mouth_body": 0.2
+    },
+    "markers": [
+      {
+        "name": "川陈皮素",
+        "conc_mg_g": 1.0,
+        "receptor": "TAS2R14"
+      },
+      {
+        "name": "橙皮苷",
+        "conc_mg_g": 10.0,
+        "receptor": "TAS2R14/TAS2R39"
+      },
+      {
+        "name": "柠檬苦素",
+        "conc_mg_g": 0.3,
+        "receptor": "TAS2R38"
+      }
+    ],
+    "receptor": {
+      "TAS2R14": 0.5,
+      "TAS2R38": 0.3
+    },
+    "evidence": "E2",
+    "source": "S10;S11",
+    "compliance": "陈皮（橘皮）属食药物质目录；需核验原料基原、部位、提取溶剂与产品类别",
+    "note": "柑橘香+苦/涩风险；候选剂量区间需先过合规闸门后再定",
+    "dose_default": 1.5
+  },
+  {
+    "id": "foshou",
+    "name": "佛手提取物",
+    "en": "Citrus medica var. sarcodactylis extract",
+    "part": "果实",
+    "dose_min": 0.5,
+    "dose_max": 4.0,
+    "dose_unit": "g/L",
+    "unknown": 0.3,
+    "batch_cv": 0.25,
+    "effects": {
+      "aroma_fruity": 0.7,
+      "aroma_floral": 0.5,
+      "aroma_sweet": 0.2,
+      "taste_bitter": 0.3,
+      "mouth_astringent": 0.2,
+      "mouth_body": 0.1
+    },
+    "markers": [
+      {
+        "name": "柠檬烯",
+        "conc_mg_g": 3.0,
+        "receptor": "OR1G1"
+      },
+      {
+        "name": "佛手柑内酯",
+        "conc_mg_g": 0.05,
+        "receptor": "TAS2R14"
+      }
+    ],
+    "receptor": {
+      "OR1G1": 0.4,
+      "TAS2R14": 0.3
+    },
+    "evidence": "E2",
+    "source": "S10",
+    "compliance": "佛手属食药物质目录；需核验具体制品与使用范围",
+    "note": "清香/花香；苦味低于陈皮",
+    "dose_default": 1.5
+  },
+  {
+    "id": "shanzha",
+    "name": "山楂提取物",
+    "en": "Crataegus extract",
+    "part": "果实",
+    "dose_min": 1.0,
+    "dose_max": 8.0,
+    "dose_unit": "g/L",
+    "unknown": 0.3,
+    "batch_cv": 0.3,
+    "effects": {
+      "aroma_fruity": 0.5,
+      "aroma_sweet": 0.1,
+      "taste_sour": 0.9,
+      "taste_bitter": 0.2,
+      "mouth_astringent": 0.7,
+      "mouth_body": 0.2
+    },
+    "markers": [
+      {
+        "name": "原花青素",
+        "conc_mg_g": 25.0,
+        "receptor": "唾液蛋白"
+      },
+      {
+        "name": "绿原酸",
+        "conc_mg_g": 2.0,
+        "receptor": "TAS2R14"
+      }
+    ],
+    "receptor": {
+      "TAS2R14": 0.3,
+      "protein_binding": 0.8
+    },
+    "evidence": "E2",
+    "source": "S10;S12",
+    "compliance": "山楂属食药物质目录；注意酸度、色泽与涩感",
+    "note": "酸/涩突出；适合低度酒但需控制剂量",
+    "dose_default": 3.0
+  },
+  {
+    "id": "luohanguo",
+    "name": "罗汉果提取物",
+    "en": "Siraitia grosvenorii extract",
+    "part": "果实",
+    "dose_min": 0.2,
+    "dose_max": 2.0,
+    "dose_unit": "g/L",
+    "unknown": 0.2,
+    "batch_cv": 0.2,
+    "effects": {
+      "aroma_sweet": 0.05,
+      "taste_sweet": 1.0,
+      "taste_bitter": -0.6,
+      "taste_umami": 0.2,
+      "mouth_body": 0.2
+    },
+    "markers": [
+      {
+        "name": "罗汉果苷V",
+        "conc_mg_g": 40.0,
+        "receptor": "TAS1R2/TAS1R3"
+      }
+    ],
+    "receptor": {
+      "TAS1R2_TAS1R3": 0.8,
+      "TAS2R14": -0.3
+    },
+    "evidence": "E3",
+    "source": "S10;S13",
+    "compliance": "罗汉果属食药物质目录；甜苷剂量需按产品类别核验",
+    "note": "甜味/掩苦；高剂量有后苦与药感",
+    "dose_default": 0.8
+  },
+  {
+    "id": "gouqi",
+    "name": "枸杞提取物",
+    "en": "Lycium barbarum extract",
+    "part": "果实",
+    "dose_min": 1.0,
+    "dose_max": 6.0,
+    "dose_unit": "g/L",
+    "unknown": 0.35,
+    "batch_cv": 0.25,
+    "effects": {
+      "aroma_fruity": 0.1,
+      "taste_sweet": 0.4,
+      "taste_umami": 0.3,
+      "taste_bitter": 0.1,
+      "mouth_astringent": 0.2,
+      "mouth_body": 0.6
+    },
+    "markers": [
+      {
+        "name": "枸杞多糖",
+        "conc_mg_g": 35.0,
+        "receptor": "黏度/口感"
+      },
+      {
+        "name": "甜菜碱",
+        "conc_mg_g": 5.0,
+        "receptor": "TAS1R2/TAS1R3"
+      }
+    ],
+    "receptor": {
+      "TAS1R2_TAS1R3": 0.3
+    },
+    "evidence": "E3",
+    "source": "S10",
+    "compliance": "枸杞属食药物质目录；注意农残、重金属与色泽",
+    "note": "醇厚/甘润；香气贡献弱，适合做口感改良",
+    "dose_default": 3.0
+  }
+]

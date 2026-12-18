@@ -1,0 +1,170 @@
+[
+  {
+    "id": "aroma_fruity",
+    "name": "果香",
+    "modality": "嗅觉",
+    "baseline": {
+      "W52": 6.2,
+      "W39": 5.6
+    },
+    "sigma": 0.55,
+    "emax": 3.2,
+    "exploratory": false,
+    "desc": "酯类、果香、菠萝/苹果/香蕉",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "aroma_floral",
+    "name": "花香",
+    "modality": "嗅觉",
+    "baseline": {
+      "W52": 5.2,
+      "W39": 4.8
+    },
+    "sigma": 0.55,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "萜烯、苯乙醇、β-大马士酮",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "aroma_sweet",
+    "name": "甜香",
+    "modality": "嗅觉",
+    "baseline": {
+      "W52": 5.8,
+      "W39": 5.5
+    },
+    "sigma": 0.55,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "甜香、蜜香、香草/内酯",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "aroma_roast",
+    "name": "焙烤/坚果香",
+    "modality": "嗅觉",
+    "baseline": {
+      "W52": 4.8,
+      "W39": 4.4
+    },
+    "sigma": 0.55,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "吡嗪、糠醛、坚果、烘烤",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "aroma_cellar",
+    "name": "窖香/酒香",
+    "modality": "嗅觉",
+    "baseline": {
+      "W52": 6.8,
+      "W39": 5.9
+    },
+    "sigma": 0.6,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "窖香、陈香、酚类、乙醇感",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "taste_sweet",
+    "name": "甜",
+    "modality": "味觉",
+    "baseline": {
+      "W52": 5.6,
+      "W39": 5.9
+    },
+    "sigma": 0.5,
+    "emax": 2.6,
+    "exploratory": false,
+    "desc": "多元醇、糖、甘氨酸、甜味增强",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "taste_sour",
+    "name": "酸",
+    "modality": "味觉",
+    "baseline": {
+      "W52": 4.8,
+      "W39": 4.5
+    },
+    "sigma": 0.5,
+    "emax": 2.8,
+    "exploratory": false,
+    "desc": "pH、可滴定酸、乳酸/乙酸",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "taste_bitter",
+    "name": "苦",
+    "modality": "味觉",
+    "baseline": {
+      "W52": 4.6,
+      "W39": 4.4
+    },
+    "sigma": 0.5,
+    "emax": 2.8,
+    "exploratory": false,
+    "desc": "TAS2R、高级醇、酚类、苦味肽",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "taste_umami",
+    "name": "鲜",
+    "modality": "味觉",
+    "baseline": {
+      "W52": 4.2,
+      "W39": 4.0
+    },
+    "sigma": 0.55,
+    "emax": 2.8,
+    "exploratory": false,
+    "desc": "T1R1/T1R3、氨基酸、肽、核苷酸",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "mouth_burn",
+    "name": "灼烧/刺激",
+    "modality": "口感",
+    "baseline": {
+      "W52": 7.4,
+      "W39": 5.6
+    },
+    "sigma": 0.55,
+    "emax": 3.4,
+    "exploratory": false,
+    "desc": "TRPV1/TRPA1、乙醇、酸、醛",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "mouth_astringent",
+    "name": "涩",
+    "modality": "口感",
+    "baseline": {
+      "W52": 5.2,
+      "W39": 4.6
+    },
+    "sigma": 0.55,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "多酚-唾液蛋白、乙醇、酸",
+    "unit": "0-10 强度分"
+  },
+  {
+    "id": "mouth_body",
+    "name": "醇厚/饱满",
+    "modality": "口感",
+    "baseline": {
+      "W52": 6.9,
+      "W39": 6.2
+    },
+    "sigma": 0.6,
+    "emax": 3.0,
+    "exploratory": false,
+    "desc": "kokumi、肽、多糖、酸、乙醇",
+    "unit": "0-10 强度分"
+  }
+]
